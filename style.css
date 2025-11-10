@@ -1,0 +1,23 @@
+/* Tailwind handles most styling via utility classes */
+
+/* Custom styles for the microphone pulse effect */
+.recording-pulse {
+    animation: pulse-red 1s infinite;
+}
+
+@keyframes pulse-red {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* Custom style for interim text */
+.interim-text {
+    color: #9ca3af; /* Tailwind gray-400 */
+    font-style: italic;
+}
+
+/* Dark mode adjustment for interim text */
+.dark .interim-text {
+    color: #6b7280; /* Tailwind gray-500 */
+}

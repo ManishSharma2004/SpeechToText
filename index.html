@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Recorder & Transcription</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 flex items-center justify-center min-h-screen p-4 transition-colors duration-300">
+
+  <div class="w-full max-w-lg bg-white dark:bg-gray-800 rounded-xl shadow-2xl p-6 md:p-8 transition-colors duration-300">
+    
+    <!-- Theme Toggle -->
+    <div class="flex justify-end mb-4">
+      <button id="theme-toggle" class="p-2 rounded-full text-gray-700 dark:text-gray-300 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition duration-150 shadow-inner">
+        <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6 hidden"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+
+    <h1 class="text-3xl font-extrabold text-blue-600 dark:text-blue-400 mb-6 border-b-2 pb-2 transition-colors duration-300">
+      Voice to Text Converter
+    </h1>
+
+    <!-- Warning -->
+    <div id="security-warning" class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 mb-6 rounded-lg hidden dark:bg-yellow-900 dark:text-yellow-200 dark:border-yellow-400" role="alert">
+      <p class="font-bold">Microphone Access Warning</p>
+      <p class="text-sm">Speech recognition requires HTTPS or localhost. If the "Start Listening" button fails, please use a local web server.</p>
+    </div>
+
+    <!-- Language Select -->
+    <div class="mb-6">
+      <label for="language-select" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 transition-colors duration-300">Select Language:</label>
+      <select id="language-select" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white transition duration-150"></select>
+    </div>
+
+    <!-- Record Button -->
+    <button id="record-btn" class="w-full h-16 flex items-center justify-center space-x-3 bg-blue-600 text-white font-semibold text-lg rounded-xl hover:bg-blue-700 transition duration-300 shadow-md hover:shadow-lg">
+      <svg id="mic-icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      <span id="record-status">Start Listening</span>
+    </button>
+
+    <!-- Result Area -->
+    <div class="mt-8">
+      <h2 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-3 transition-colors duration-300">
+        Transcription Result:
+        <span id="word-count" class="text-sm font-medium text-gray-500 dark:text-gray-400 ml-2 transition-colors duration-300">Words: 0</span>
+      </h2>
+      <div id="result-text" class="min-h-[150px] p-4 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-gray-100 leading-relaxed overflow-y-auto transition-colors duration-300">
+        <p class="text-gray-400 dark:text-gray-500">Your transcribed text will appear here.</p>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="flex space-x-4 mt-6">
+      <button id="clear-btn" class="flex-1 p-3 bg-gray-200 dark:bg-gray-600 text-gray-700 dark:text-gray-100 font-semibold rounded-lg hover:bg-gray-300 dark:hover:bg-gray-500 transition duration-150 shadow-md">
+        Clear Text
+      </button>
+      <button id="download-btn" disabled class="flex-1 p-3 bg-green-500 text-white font-semibold rounded-lg hover:bg-green-600 transition duration-150 shadow-md disabled:opacity-50 disabled:cursor-not-allowed">
+        Download (.txt)
+      </button>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
